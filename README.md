@@ -72,6 +72,10 @@ pnpm start:dev
 
 Antes de hacer push: `pnpm run lint && pnpm test && pnpm build`. Los tests necesitan Node 24.
 
+## Tests
+
+`pnpm test` corre los tests con coverage y falla si queda bajo 80% de líneas (sin contar `main.ts`). `src/app.integration.spec.ts` levanta el BFF completo y lo prueba por GraphQL y por el REST interno, con groups-service y balances-service falsos por gRPC, un activity-service falso sobre un RabbitMQ real (Testcontainers, necesita Docker) y un mcp-server falso por HTTP (`test/fakes.ts`).
+
 ## Probar la conexión con activity-service
 
 Con el `docker-compose.yml` de infra-k8s levantado, desde `infra-k8s`:

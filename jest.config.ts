@@ -18,12 +18,11 @@ const config: Config = {
     '^.+\\.(t|j)s$': 'ts-jest',
   },
   moduleNameMapper: pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' }),
-  collectCoverageFrom: [
-    'src/**/*.(t|j)s',
-    'libs/**/*.(t|j)s',
-    'apps/**/*.(t|j)s',
-  ],
+  // main.ts solo arranca el servidor
+  collectCoverageFrom: ['src/**/*.ts', '!src/main.ts', '!src/**/*.spec.ts'],
   coverageDirectory: './coverage',
+  coverageReporters: ['text-summary', 'text'],
+  coverageThreshold: { global: { lines: 80, statements: 80 } },
   testEnvironment: 'node',
 };
 

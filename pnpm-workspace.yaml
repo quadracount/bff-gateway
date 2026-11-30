@@ -3,3 +3,6 @@ allowBuilds:
   # protobufjs se usa como librería, su script de instalación no hace falta
   '@apollo/protobufjs': false
   protobufjs: false
+  # Testcontainers: aceleraciones nativas opcionales (solo para Docker remoto por SSH)
+  cpu-features: false
+  ssh2: false
